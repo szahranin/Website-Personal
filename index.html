@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio | Magical Vibes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* TEMA UTAMA */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #e0e0e0;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* SPLASH SCREEN DENGAN ANIMASI BINTANG */
+        #welcome-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #1b1464 0%, #0f0c29 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            transition: opacity 1s ease, visibility 1s;
+            overflow: hidden;
+        }
+
+        /* Efek Bintang di Intro */
+        .stars-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/stardust.png');
+            opacity: 0.5;
+            z-index: -1;
+        }
+
+        /* Animasi Cahaya Berdenyut */
+        #welcome-overlay::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(250, 218, 128, 0.05) 0%, transparent 50%);
+            animation: pulse-glow 8s infinite alternate;
+            z-index: -1;
+        }
+
+        @keyframes pulse-glow {
+            0% { transform: scale(1); opacity: 0.3; }
+            100% { transform: scale(1.5); opacity: 0.6; }
+        }
+
+        .welcome-content {
+            text-align: center;
+            animation: fadeInDown 1.5s ease;
+            z-index: 10;
+        }
+
+        .welcome-content h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            color: #fada80;
+            margin-bottom: 10px;
+            font-style: italic;
+            text-shadow: 0 0 20px rgba(250, 218, 128, 0.8), 0 0 40px rgba(250, 218, 128, 0.4);
+        }
+
+        .welcome-content p {
+            color: #ffffff;
+            font-style: italic;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .enter-button {
+            padding: 15px 40px;
+            background: rgba(250, 218, 128, 0.1);
+            color: #fada80;
+            border: 2px solid #fada80;
+            font-family: 'Poppins', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: all 0.4s;
+            backdrop-filter: blur(5px);
+        }
+
+        .enter-button:hover {
+            background: #fada80;
+            color: #0f0c29;
+            box-shadow: 0 0 40px rgba(250, 218, 128, 0.7);
+            transform: scale(1.1);
+        }
+
+        .fade-out {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        /* ANIMASI KEMBANG API */
+        .firework {
+            position: absolute;
+            border-radius: 50%;
+            animation: explode 2.5s infinite ease-out;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .fw-1 { top: 15%; left: 20%; color: #ffb6c1; animation-delay: 0s; }
+        .fw-2 { top: 25%; left: 80%; color: #ffd700; animation-delay: 0.8s; }
+        .fw-3 { top: 10%; left: 50%; color: #87cefa; animation-delay: 1.5s; }
+        .fw-4 { top: 35%; left: 10%; color: #dda0dd; animation-delay: 0.4s; }
+        .fw-5 { top: 20%; left: 90%; color: #ff69b4; animation-delay: 1.2s; }
+
+        @keyframes explode {
+            0% { transform: scale(0.1); opacity: 1; box-shadow: 0 0 0 0 currentColor; background: currentColor; }
+            50% { opacity: 0.8; box-shadow: 0 0 20px 10px currentColor, 0 0 40px 20px currentColor; background: transparent; }
+            100% { transform: scale(8); opacity: 0; box-shadow: 0 0 60px 30px currentColor; background: transparent; }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* HEADER & KONTEN */
+        header { text-align: center; padding: 40px 20px 15px; position: relative; z-index: 10; }
+        header h1 { font-family: 'Cormorant Garamond', serif; font-size: 4rem; color: #fada80; text-shadow: 0 0 8px rgba(250, 218, 128, 0.5); font-style: italic; margin: 0; letter-spacing: 2px; }
+        header p { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-style: italic; color: #e0e0e0; margin-top: 5px; }
+
+        nav { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); padding: 12px; text-align: center; position: sticky; top: 0; z-index: 999; border-top: 1px solid rgba(255,255,255,0.2); border-bottom: 1px solid rgba(255,255,255,0.2); }
+        nav a { color: #fff; margin: 0 15px; text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 1px; }
+        nav a:hover { color: #fada80; text-shadow: 0 0 8px #fada80; }
+
+        .container { width: 90%; max-width: 1100px; margin: 30px auto; background: rgba(20, 16, 40, 0.7); backdrop-filter: blur(15px); padding: 35px 40px; border-radius: 20px; border: 1px solid rgba(250, 218, 128, 0.3); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5); position: relative; z-index: 10; }
+        .content-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 30px; }
+        .content-text h2 { font-family: 'Cormorant Garamond', serif; color: #fada80; font-size: 2.2rem; font-weight: 700; font-style: italic; margin-top: 20px; margin-bottom: 8px; border-bottom: 1px dashed rgba(250, 218, 128, 0.3); display: inline-block; padding-bottom: 4px; }
+        .content-text p { text-align: justify; line-height: 1.7; color: #dcdcdc; font-weight: 300; font-style: italic; margin-top: 0; margin-bottom: 25px; }
+
+        .vintage-card { background: rgba(255, 255, 255, 0.05); border-left: 4px solid #fada80; border-radius: 10px; padding: 20px 25px; margin-bottom: 25px; transition: 0.3s; }
+        .vintage-card:hover { transform: scale(1.02); background: rgba(255, 255, 255, 0.08); }
+        .vintage-card p { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: #dcdcdc; line-height: 1.6; margin: 0; font-style: italic; }
+
+        .content-gallery { display: flex; flex-direction: column; gap: 20px; align-items: center; }
+        .content-gallery img { width: 90%; aspect-ratio: 1/1; object-fit: cover; border-radius: 15px; border: 2px solid rgba(250, 218, 128, 0.3); transition: 0.4s; animation: floating 4s ease-in-out infinite; }
+        @keyframes floating { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        .content-gallery img:hover { transform: scale(1.05); border-color: #fada80; box-shadow: 0 0 20px rgba(250, 218, 128, 0.4); }
+
+        footer { background: rgba(15, 12, 41, 0.9); color: #fff; text-align: center; padding: 20px; border-top: 2px solid #fada80; margin-top: 40px; }
+
+        @media (max-width: 768px) { .content-grid { grid-template-columns: 1fr; } header h1 { font-size: 3rem; } .content-gallery img { width: 70%; } }
+    </style>
+</head>
+
+<body>
+
+<div id="welcome-overlay">
+    <div class="stars-container"></div>
+    <div class="welcome-content">
+        <h2>Welcome to My Dream</h2>
+        <p>A Magical Journey with Annisa Zahra</p>
+        <button class="enter-button" onclick="startMagic()">Enter Site</button>
+    </div>
+</div>
+
+<div class="firework fw-1"></div>
+<div class="firework fw-2"></div>
+<div class="firework fw-3"></div>
+<div class="firework fw-4"></div>
+<div class="firework fw-5"></div>
+
+<header>
+    <h1>Annisa Zahra</h1>
+    <p>A Magical Journey Where Dreams Come True</p>
+</header>
+
+<nav>
+    <a href="index.html">Beranda</a>
+    <a href="profil.html">Profil</a>
+    <a href="video.html">Video</a>
+    <a href="project.html">My Project</a>
+</nav>
+
+<div class="container">
+    <div class="content-grid">
+
+        <div class="content-text">
+            
+            <h2>Selamat Datang di Website Portofolio</h2>
+            <p>
+                Website ini merupakan media pendukung untuk menampilkan hasil
+                Ujian Praktik Terintegrasi. Konten utama pada website ini adalah
+                video broadcasting pembelajaran yang berisi penyampaian teks
+                argumentasi secara lisan.
+            </p>
+
+            <h2>Tentang Website Ini</h2>
+            <p>
+                Website ini merupakan website portofolio digital yang berisi
+                hasil karya dan pembelajaran saya selama mengikuti Ujian Praktik
+                Terintegrasi.
+            </p>
+
+            <h2>Tujuan Pembuatan Website</h2>
+            <p>
+                Tujuan pembuatan website ini adalah untuk menampilkan karya
+                yang telah saya buat serta melatih kemampuan saya dalam
+                membuat website sederhana menggunakan HTML.
+            </p>
+
+            <h2>Topik Argumentasi & Alasan</h2>
+            <div class="vintage-card">
+                <p>
+                    Topik argumentasi dalam videoku ini adalah tentang pelaksanaan Internship Curriculum, khususnya pengalaman mengikuti kegiatan magang di Little Grande pada bidang designing. Topik ini dipilih karena kegiatan ini memberikan pengalaman langsung yang berkesan, terutama dalam mempelajari dasar merajut dari awal. Selain itu, dari kegiatan ini juga kita dapat melihat bahwa proses belajar tidak hanya terjadi di kelas, tetapi juga di lingkungan kerja.
+                </p>
+            </div>
+
+            <h2>Harapan dari Video</h2>
+            <div class="vintage-card">
+                <p>
+                    Harapan aku dari video ini adalah agar penonton dapat memahami pentingnya mengikuti kegiatan Internship Curriculum sebagai pengalaman belajar di luar kelas. Selain itu, diharapkan penonton dapat melihat bahwa melalui kegiatan ini, siswa bisa belajar banyak hal baru, seperti keterampilan, tanggung jawab, dan pengalaman di dunia kerja. Video ini juga diharapkan dapat memberikan gambaran bahwa setiap proses belajar, termasuk dari hal dasar seperti merajut, dapat memberikan hasil jika dilakukan dengan sungguh-sungguh.
+                </p>
+            </div>
+
+            <h2>Refleksi, Kesan, dan Pesan</h2>
+            <div class="vintage-card">
+                <p>
+                    Dari ujian praktik ini, aku belajar untuk lebih bisa mengatur waktu dengan baik, terutama saat harus membagi antara ujian praktik lainnya, kegiatan, dan bertanggung jawab. Aku juga belajar untuk tetap menikmati prosesnya, tidak ingin terlalu terbebani karena ini adalah masa-masa terakhirku di SMP yang sayang untuk dilewatkan. Selama belajar di kelas IX di SMPIT Al Haraki, aku merasa sangat bersyukur bisa mendapatkan banyak pengalaman berharga dan bertemu teman-teman yang baik. Kesan yang aku rasakan tentunya sangat menyenangkan dan penuh cerita. Pesanku adalah semoga semua yang sudah kita lalui bisa menjadi kenangan indah, dan semoga kita semua bisa terus berkembang dan sukses di jalan masing-masing.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="content-gallery">
+            <img src="https://i.pinimg.com/1200x/33/cc/2a/33cc2aa4023dd9401f3e5029f99ff75d.jpg" alt="Gambar Inspirasi 1">
+            <img src="https://i.pinimg.com/736x/dc/c2/a4/dcc2a49e7e31f7fa66822cde26ed7e08.jpg" alt="Gambar Inspirasi 2">
+            <img src="https://i.pinimg.com/736x/dd/2e/ce/dd2ece1cae24f83417ab4caac0926750.jpg" alt="Gambar Inspirasi 3">
+            <img src="https://i.pinimg.com/736x/4b/a4/77/4ba477cdb3e300b6b5a4be17f7ae4216.jpg" alt="Gambar Inspirasi 4">
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    <p>Ujian Praktik Terintegrasi | SMPIT Al Haraki | Annisa Zahra @2026</p>
+</footer>
+
+<script>
+    function startMagic() {
+        const overlay = document.getElementById('welcome-overlay');
+        overlay.classList.add('fade-out');
+        setTimeout(() => {
+            overlay.style.display = 'none';
+        }, 1000); 
+    }
+</script>
+
+</body>
+</html>

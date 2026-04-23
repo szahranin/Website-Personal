@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio | Profil</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* TEMA MAGICAL NIGHT SKY (Sama dengan Beranda) */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #e0e0e0;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* ANIMASI KEMBANG API */
+        .firework {
+            position: absolute;
+            border-radius: 50%;
+            animation: explode 2.5s infinite ease-out;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .fw-1 { top: 15%; left: 20%; color: #ffb6c1; animation-delay: 0s; }
+        .fw-2 { top: 25%; left: 80%; color: #ffd700; animation-delay: 0.8s; }
+        .fw-3 { top: 10%; left: 50%; color: #87cefa; animation-delay: 1.5s; }
+        .fw-4 { top: 35%; left: 10%; color: #dda0dd; animation-delay: 0.4s; }
+        .fw-5 { top: 20%; left: 90%; color: #ff69b4; animation-delay: 1.2s; }
+
+        @keyframes explode {
+            0% { transform: scale(0.1); opacity: 1; box-shadow: 0 0 0 0 currentColor; background: currentColor; }
+            50% { opacity: 0.8; box-shadow: 0 0 20px 10px currentColor, 0 0 40px 20px currentColor; background: transparent; }
+            100% { transform: scale(8); opacity: 0; box-shadow: 0 0 60px 30px currentColor; background: transparent; }
+        }
+
+        /* HEADER MAGICAL */
+        header {
+            text-align: center;
+            padding: 40px 20px 15px; 
+            position: relative;
+            z-index: 10;
+        }
+
+        header h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4rem;
+            color: #fada80; 
+            text-shadow: 0 0 8px rgba(250, 218, 128, 0.5); 
+            font-style: italic;
+            margin: 0;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-style: italic;
+            color: #e0e0e0;
+            font-weight: 300;
+            letter-spacing: 1px;
+            margin-top: 5px;
+        }
+
+        /* NAVIGASI GLASSMORPHISM */
+        nav {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 12px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        nav a {
+            color: #fff;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav a:hover {
+            color: #fada80;
+            text-shadow: 0 0 8px #fada80;
+        }
+
+        /* CONTAINER PROFIL (Glassmorphism Gelap) */
+        .profile-container {
+            width: 90%;
+            max-width: 850px;
+            margin: 40px auto; 
+            background: rgba(20, 16, 40, 0.6); /* Transparan gelap */
+            backdrop-filter: blur(15px);
+            padding: 40px 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(250, 218, 128, 0.3); /* Border emas tipis */
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            position: relative;
+            z-index: 10;
+        }
+
+        /* FOTO PROFIL GLOWING & MELAYANG */
+        .profile-photo {
+            text-align: center;
+            margin-top: -80px; /* Menarik foto sedikit ke atas agar menabrak border */
+            margin-bottom: 30px;
+        }
+
+        .profile-photo img {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #fada80;
+            box-shadow: 0 0 25px rgba(250, 218, 128, 0.5);
+            animation: floatingProfile 4s ease-in-out infinite;
+            background-color: #302b63; /* Jika foto belum di-load */
+        }
+
+        @keyframes floatingProfile {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* NAMA DI BAWAH FOTO */
+        .profile-name-title {
+            text-align: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            color: #fada80;
+            margin: 0 0 30px 0;
+            font-style: italic;
+        }
+
+        /* KARTU KONTEN PROFIL */
+        .profile-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 4px solid #fada80;
+            border-radius: 10px;
+            padding: 20px 25px;
+            margin-bottom: 25px;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .profile-card:hover {
+            transform: scale(1.02);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .profile-card h2 {
+            font-family: 'Cormorant Garamond', serif;
+            color: #fada80;
+            font-size: 1.8rem;
+            font-style: italic;
+            margin-top: 0;
+            margin-bottom: 10px;
+            border-bottom: 1px dashed rgba(250, 218, 128, 0.3);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .profile-card p {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #dcdcdc;
+            text-align: justify;
+            margin: 0 0 10px 0;
+            font-weight: 300;
+            font-style: italic; /* Karena di kode awal pakai <i>, kita jadikan default CSS saja */
+        }
+
+        .profile-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* FOOTER */
+        footer {
+            background: rgba(15, 12, 41, 0.9);
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+            border-top: 2px solid #fada80;
+            margin-top: 40px;
+        }
+
+        footer p {
+            margin: 0;
+            font-weight: 300;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        /* RESPONSIVE HP */
+        @media (max-width: 768px) {
+            header h1 { font-size: 3rem; }
+            .profile-photo img { width: 150px; height: 150px; }
+            .profile-name-title { font-size: 2rem; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="firework fw-1"></div>
+<div class="firework fw-2"></div>
+<div class="firework fw-3"></div>
+<div class="firework fw-4"></div>
+<div class="firework fw-5"></div>
+
+<header>
+    <h1>Annisa Zahra</h1>
+    <p>A Magical Journey Where Dreams Come True</p>
+</header>
+
+<nav>
+    <a href="index.html">Beranda</a>
+    <a href="profil.html">Profil</a>
+    <a href="video.html">Video</a>
+    <a href="project.html">My Project</a>
+</nav>
+
+<div class="profile-container">
+
+    <div class="profile-photo">
+        <img src="zahra.jpg" alt="Foto Profil Annisa Zahra">
+    </div>
+
+    <h2 class="profile-name-title">Annisa Zahra Anindita</h2>
+
+    <div class="profile-card">
+        <h2>Profil Singkat</h2>
+        <p>Namaku Annisa Zahra Anindita dan biasa dipanggil Zahra. Saat ini aku bersekolah di SMPIT Al Haraki dan duduk di kelas 9 Al Araf.</p>
+    </div>
+
+    <div class="profile-card">
+        <h2>Tentang Saya</h2>
+        <p>Aku adalah orang yang suka menikmati hal-hal sederhana yang membuat diriku merasa senang. Aku mempunyai hobi menonton film, terutama yang bergenre romcom dan film Indonesia yang menceritakan masa-masa SMA yang seru dan penuh cerita. Dari situ, aku jadi ingin merasakan pengalaman di SMA aku nanti yang menyenangkan dan berkesan seperti yang aku tonton di film-film.</p>
+        <p>Selain itu, aku juga suka mendengarkan lagu di waktu senggang. Aku lumayan menikmati berbagai lagu, dan salah satu penyanyi yang aku sukai adalah Ariana Grande.</p>
+    </div>
+
+    <div class="profile-card">
+        <h2>Minat dan Bakat</h2>
+        <p>Minat dan bakat yang aku miliki adalah tari. Aku memiliki kemampuan dalam menari dan sangat menikmati setiap prosesnya, mulai dari latihan sampai tampil di depan banyak orang. Selain itu, aku juga mempunyai minat untuk mencoba hal-hal baru, karena menurutku itu bisa membantu aku untuk berkembang dan mendapatkan banyak pengalaman baru.</p>
+    </div>
+
+    <div class="profile-card">
+        <h2>Cita-cita dan Harapan</h2>
+        <p>Cita-citaku adalah bisa diterima di SMA Negeri yang aku inginkan. Di SMA nanti, aku akan memanfaatkan setiap kesempatan, seperti mengikuti lomba, aktif di berbagai kegiatan, dan meraih banyak prestasi yang bisa menunjukkan usaha dan proses belajarku selama ini, dan bisa membantu aku untuk masuk ke universitas yang aku inginkan.</p>
+        <p>Setelah lulus SMA nanti, aku ingin melanjutkan pendidikanku berkuliah di FEB UI. Dari sana, aku berharap bisa memperdalam ilmu di bidang bisnis dan mewujudkan cita-citaku untuk menjadi seorang business woman yang sukses, mandiri, dan bisa membangun sesuatu yang bermanfaat bagi banyak orang.</p>
+    </div>
+
+    <div class="profile-card">
+        <h2>Kesan dan Pesan Selama Kelas IX</h2>
+        <p>Selama belajar di kelas IX di SMPIT Al Haraki, aku merasa sangat bersyukur dan senang karena bisa bertemu dengan banyak teman yang baik dan seru-seru. Banyak pengalaman berkesan yang aku dapatkan, mulai dari kegiatan belajar di kelas, ikut ekstrakurikuler, sampai momen bersama dengan teman-teman yang sulit untuk dijelaskan dengan kata-kata. Semua itu membuat masa-masa SMP terasa lebih seru dan sulit untuk dilupakan. Pesanku adalah semoga pertemanan dan kebersamaan yang sudah kita perjuangkan bisa tetap ada, dan semua ilmu serta pengalaman yang kita dapatkan di sini bisa bermanfaat di masa depan.</p>
+    </div>
+
+</div>
+
+<footer>
+    <p>Ujian Praktik Terintegrasi | SMPIT Al Haraki | Annisa Zahra @2026</p>
+</footer>
+
+</body>
+</html>

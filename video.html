@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio | Video</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* TEMA MAGICAL NIGHT SKY */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #e0e0e0;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* ANIMASI KEMBANG API */
+        .firework {
+            position: absolute;
+            border-radius: 50%;
+            animation: explode 2.5s infinite ease-out;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .fw-1 { top: 15%; left: 20%; color: #ffb6c1; animation-delay: 0s; }
+        .fw-2 { top: 25%; left: 80%; color: #ffd700; animation-delay: 0.8s; }
+        .fw-3 { top: 10%; left: 50%; color: #87cefa; animation-delay: 1.5s; }
+        .fw-4 { top: 35%; left: 10%; color: #dda0dd; animation-delay: 0.4s; }
+        .fw-5 { top: 20%; left: 90%; color: #ff69b4; animation-delay: 1.2s; }
+
+        @keyframes explode {
+            0% { transform: scale(0.1); opacity: 1; box-shadow: 0 0 0 0 currentColor; background: currentColor; }
+            50% { opacity: 0.8; box-shadow: 0 0 20px 10px currentColor, 0 0 40px 20px currentColor; background: transparent; }
+            100% { transform: scale(8); opacity: 0; box-shadow: 0 0 60px 30px currentColor; background: transparent; }
+        }
+
+        /* HEADER MAGICAL */
+        header {
+            text-align: center;
+            padding: 40px 20px 15px; 
+            position: relative;
+            z-index: 10;
+        }
+
+        header h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4rem;
+            color: #fada80; 
+            text-shadow: 0 0 8px rgba(250, 218, 128, 0.5); 
+            font-style: italic;
+            margin: 0;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-style: italic;
+            color: #e0e0e0;
+            font-weight: 300;
+            letter-spacing: 1px;
+            margin-top: 5px;
+        }
+
+        /* NAVIGASI GLASSMORPHISM */
+        nav {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 12px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        nav a {
+            color: #fff;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav a:hover {
+            color: #fada80;
+            text-shadow: 0 0 8px #fada80;
+        }
+
+        /* CONTAINER KONTEN - SEDIKIT LEBIH LEBAR */
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 40px auto; 
+            background: rgba(20, 16, 40, 0.6); 
+            backdrop-filter: blur(15px);
+            padding: 40px 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(250, 218, 128, 0.3); 
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            position: relative;
+            z-index: 10;
+        }
+
+        /* BAGIAN VIDEO DI ATAS */
+        .video-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .video-section h2 {
+            font-family: 'Cormorant Garamond', serif;
+            color: #fada80;
+            font-size: 2.5rem;
+            font-style: italic;
+            margin-bottom: 5px;
+            margin-top: 0;
+        }
+
+        .video-section p {
+            color: #dcdcdc;
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            font-weight: 300;
+            font-style: italic;
+        }
+
+        /* BINGKAI VIDEO CINEMATIC */
+        .video-box iframe {
+            width: 100%;
+            max-width: 800px;
+            aspect-ratio: 16 / 9; 
+            border-radius: 12px;
+            border: 1px solid rgba(250, 218, 128, 0.5);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6), 0 0 20px rgba(250, 218, 128, 0.2);
+            background-color: #000;
+            transition: transform 0.4s ease;
+        }
+
+        .video-box iframe:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6), 0 0 30px rgba(250, 218, 128, 0.5);
+        }
+
+        /* GRID UNTUK TEKS (BEDA DENGAN PROFIL) */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            border-top: 1px dashed rgba(250, 218, 128, 0.3);
+            padding-top: 30px;
+        }
+
+        /* KARTU KONTEN DENGAN STYLE BERBEDA */
+        .content-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.03), rgba(255,255,255,0.08));
+            border-top: 3px solid #fada80; /* Garis emas di atas, bukan di kiri */
+            border-radius: 12px;
+            padding: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .content-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .content-card h2 {
+            font-family: 'Cormorant Garamond', serif;
+            color: #fada80;
+            font-size: 1.6rem;
+            font-style: italic;
+            margin-top: 0;
+            margin-bottom: 15px;
+            text-align: center; /* Judul di tengah */
+        }
+
+        .content-card p {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: #dcdcdc;
+            text-align: justify;
+            margin: 0;
+            font-weight: 300;
+        }
+
+        /* FOOTER */
+        footer {
+            background: rgba(15, 12, 41, 0.9);
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+            border-top: 2px solid #fada80;
+            margin-top: 40px;
+        }
+
+        footer p {
+            margin: 0;
+            font-weight: 300;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        /* RESPONSIVE HP */
+        @media (max-width: 768px) {
+            header h1 { font-size: 3rem; }
+            .info-grid {
+                grid-template-columns: 1fr; /* Balik ke 1 baris kalau di HP agar tidak sempit */
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="firework fw-1"></div>
+<div class="firework fw-2"></div>
+<div class="firework fw-3"></div>
+<div class="firework fw-4"></div>
+<div class="firework fw-5"></div>
+
+<header>
+    <h1>Annisa Zahra</h1>
+    <p>A Magical Journey Where Dreams Come True</p>
+</header>
+
+<nav>
+    <a href="index.html">Beranda</a>
+    <a href="profil.html">Profil</a>
+    <a href="video.html">Video</a>
+    <a href="project.html">My Project</a>
+</nav>
+
+<div class="container">
+
+    <div class="video-section">
+        <h2>Karya Video Argumentasi</h2>
+<p> </p>
+        <div class="video-box">
+            <iframe 
+                src="https://www.youtube.com/embed/IL_L9PO920Q" 
+                title="YouTube video player" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+
+    <div class="info-grid">
+
+        <div class="content-card">
+            <h2>Tentang Video</h2>
+            <p>
+Video ini berisi penyampaian argumen mengenai pentingnya kegiatan Internship Curriculum bagi siswa dalam mengenal dunia kerja dan mengembangkan keterampilan.</p>
+        </div>
+
+        <div class="content-card">
+            <h2>Topik yang Diangkat</h2>
+            <p>Pelaksanaan Internship Curriculum, terutama pengalaman magang di Little Grande pada bidang designing.</p>
+        </div>
+
+        <div class="content-card">
+            <h2>Alasan Pemilihan</h2>
+            <p>
+Topik ini dipilih karena kegiatan Internship Curriculum memberikan pengalaman langsung yang bermanfaat dan relevan bagi siswa dalam mempersiapkan diri untuk masa depan.</p>
+        </div>
+
+        <div class="content-card">
+            <h2>Pesan & Harapan</h2>
+            <p>
+Melalui video ini, diharapkan penonton dapat lebih memahami manfaat kegiatan Internship Curriculum serta lebih siap dalam mengembangkan diri dan menentukan pilihan di masa depan.</p>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>Ujian Praktik Terintegrasi | SMPIT Al Haraki | Annisa Zahra @2026</p>
+</footer>
+
+</body>
+</html>
